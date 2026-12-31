@@ -1,10 +1,10 @@
 ---
 layout: project
 type: project
-image: img/pac_project/pac_aircraft.png
+image: img/motor_project/coil-geometry.png
 title: "Coil Generator Macro"
-date: 2017-present
-published: false
+date: 2023-present
+published: true
 labels:
   - Excel/VBA
   - Solidworks
