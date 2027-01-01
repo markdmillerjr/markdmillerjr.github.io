@@ -25,6 +25,6 @@ The motor project attempts to develop a novel manufacturing method to enable the
 
 <a href="motor_background.html">Background and Motivation</a>
 
-<a href="uav_concepts.html">Concept</a>
+<a href="motor_concept.html">Concept</a>
 
 <a href="coil_generator.html">Coil Plotting</a>
