@@ -17,7 +17,7 @@ After getting discourged and considering giving up on the custom motor idea, I d
 
 <a href="https://www.youtube.com/watch?v=_-YDuCqEwuw">PCB Motors</a>
 
-Unfortunately as impressive as a PCB motor is it has a few inherent limitations. Somewhat ironically those limitations are due to using a PCB board. 
+Unfortunately as impressive as a PCB motor is it has a few inherent limitations. Somewhat ironically those limitations are due to using a PCB board.
 
 <img class="img-fluid" src="../img/motor_project/pcb-layer-count-cost.png">
 

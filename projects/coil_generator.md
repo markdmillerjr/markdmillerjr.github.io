@@ -21,7 +21,13 @@ In designing PCB motors, a method of drawing the coils rapidly is necessary. Whi
 
 My implementation is a little different than most methods, rather than drawing the spiral from the inside out it draws it from the outside in. This is because the user can specify the initial outer/inner diameters, the angle of the arc and the spacing and width of the spiral itself.
 
-Developing the algorithm to draw the coil correctly was tricky. The difficulty was finding relations for each dimension in terms of the original dimensions that define the sketch. After multiple attempts, I had to resort to taking measurements in SolidWorks where the segments were failing to connect and determine the relation that relates to that measurement with trigonometry. The following is an overview of the process followed. Unfortunately I no longer have the original sketches deriving the relations, but the image below should give you a general idea of the work required.
+Developing the algorithm to draw the coil correctly was tricky. The difficulty was finding relations for each dimension in terms of the original dimensions that define the sketch. After multiple attempts, I had to resort to taking measurements in SolidWorks where the segments were failing to connect and determine the relation that relates to that measurement with trigonometry. The following is an overview of the process followed. 
+
+Unfortunately I only have one image remaining of the derivation on the whiteboard
+
+<img class="img-fluid" src="../img/motor_project/Calculations/whiteboard_coil_plotting.jpg">
+
+But the image below should give you a general idea of the work required.
 
 <h5>Algorithm Derivation </h5>
 
