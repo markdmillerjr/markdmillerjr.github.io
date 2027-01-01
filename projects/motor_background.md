@@ -25,6 +25,23 @@ Unfortunately as impressive as a PCB motor is it has a few inherent limitations.
 
 Therefore, the designer is left in a difficult position, either attempt to extract as much performance out of the PCB architecture as possible, without regards to cost, or compromise the performance with being conscious to the cost involved.
 
-At this point, we need to take a step back and consider, "what is a PCB motor anyway?" In other words, how is the design different than a regular off the self motor? Well, PCB motors fall under the class of axial-flux motors. Broadly there are two main motor architectures, radial-flux and axial-flux. Radial-flux is by far the most common, and are the typical type of motor encountered. The reason is primarily driven by ease of manufacture.
+At this point, we need to take a step back and consider, "what is a PCB motor anyway?" In other words, how is the design different than a regular off the self motor? Well, PCB motors fall under the class of axial-flux motors. Broadly there are two main motor architectures, radial-flux and axial-flux. Radial-flux motors are by far the most common, and are the typical type of motor encountered. The reason is primarily driven by ease of manufacturing which reduces the cost. Also the low inertia of the rotor aids in rapidly changing directions and achieving high speeds.
+
+The images below shows the differences in radial and axial-flux machines.
+
+<img class="img-fluid" src="../img/motor_project/radial_vs_axial_cross_section.png">
+
+<img class="img-fluid" src="../img/motor_project/radial_vs_axial_isometric_size_fixed.png">
+
+Axial-flux motors were developed around the same time and at first glance seem to offer multiple advantages: shorter axial length to fit in compact spaces, lower weight due to a smaller form facter, higher power to weight ratio, and large flexibility in possible configurations including completely removing the stator core, axial flux motors are still seen as relatively niche. The primarily issue is manufacturing as illustrated in the image below.
+
+<img class="img-fluid" src="../img/motor_project/radial_vs_axial_manufacturing.jpg">
+
+With a radial configuration it's very simple to build the stator core by stamping the pattern in thin sheets of steel and then stacking these sheets together for the required axial length. Assembling the stator core in this manner allows for easily placing and housing the windings.
+With a axial configuration the stator core is much tricker due to not being able to simply stack the sheets together. However, challenges with the stator core aren't the primary factor behind the manufacturing difficulities of axial-flux machines. It's the windings. The challenge is how to precisely place the windings in a housing that has a large open space? Traditionally, the solution was to wind the wire around a mold and then place into the slots. This requires filling the slots with epoxy to prevent them from moving around.
+
+This process referred to as wire winding, is much more complex than the radial-flux proces of simply winding the wires into the slots of the stator core. A solution to this challenge was to fabricate the coils onto a PCB. Using a PCB has multiple advantages over wire winding, namely complete control of the placement and precision of each trace. Eliminating the requirement of filling with epoxy, and being able to be precisely repeatable. However, as described above the performance obtainable from using a PCB is inherently limited due to the nonlinear increase in costs as the boards become more complex.
+
+Frankly, what is required is a method of manufacturing the coils with the precision and repeatability of a PCB, without being bound to the PCB manufacturing constraints.
 
 <img class="img-fluid" src="../img/motor_project/pcb-layer-count-cost.png">
