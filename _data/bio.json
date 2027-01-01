@@ -45,8 +45,8 @@
   "work": [
     {
       "company": "Amazon.com, Inc. (Amazon Air)",
-      "position": "Data Analyst L3",
-      "startDate": "2025-06-01",
+      "position": "Data Analyst L4",
+      "startDate": "2026-10-01",
       "endDate": "Present",
       "summary": "Data Analyst bridging site defects, deep diving problems, developing solutions to support operations",
       "highlights": [
@@ -55,6 +55,18 @@
         "Wrote a macro to automatically input raw spreadsheets, add helper formulas, input pivot tables to filter the data and compile the results into a daily email. Further developed an app that fully automates the process",
         "Developed an app that streamlines the operations sort lane setup by automatically pulling projected volume, analyzing it, and programmically driving a separate site to quickly implement the optimal setup for the shift",
         "Developed an app that fully automates the daily collection and reporting of flow segments tracked in 15min intervals. Includes a screen watching feature that watches an external app which displays the realtime status of the sort lanes and automatically posts slack messages for any alarms flagged"
+      ]
+    },
+    {
+      "company": "Amazon.com, Inc. (Amazon Air)",
+      "position": "Data Analyst L3",
+      "startDate": "2025-06-01",
+      "endDate": "2026-10-01",
+      "summary": "Data Analyst bridging site defects, and deep diving problems",
+      "highlights": [
+        "Perform root cause analysis on package defects",
+        "Wrote a macro to determine highest performing lane",
+        "Wrote a macro to automatically input raw spreadsheets, add helper formulas, input pivot tables to filter the data and compile the results into a daily email. Further developed an app that fully automates the process"
       ]
     },
     {
