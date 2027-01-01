@@ -3,7 +3,7 @@ layout: project
 type: project
 image: img/motor_project/coil-geometry.png
 title: "Coil Generator Macro"
-date: 2023-present
+date: 2024-2025
 published: true
 labels:
   - Excel/VBA
