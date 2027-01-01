@@ -22,6 +22,11 @@ In designing PCB motors, a method of drawing the coils rapidly is necessary. Whi
 My implementation is a little different than most methods, rather than drawing the spiral from the inside out it draws it from the outside in. This is because the user can specify the initial outer/inner diameters, the angle of the arc and the spacing and width of the spiral itself.
 
 Here is the VBA code to calculate the coil parameters for each turn of the spiral. Excel was used due to easy integration with SolidWorks. Using the varible pattern feature in SolidWorks, one can draw complex shapes from a simple starting sketch by adjusting each dimension individually.
+
+<h5>Algorithm Derivation </h5>
+
+<img class="img-fluid" src="../img/motor_project/Calculations/Calculations - page 5.png">
+
 ```vba
 Sub Build_Stator()
     Erase_Data
