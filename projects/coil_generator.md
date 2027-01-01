@@ -23,13 +23,13 @@ My implementation is a little different than most methods, rather than drawing t
 
 Developing the algorithm to draw the coil correctly was tricky. The difficulty was finding relations for each dimension in terms of the original dimensions that define the sketch. After multiple attempts, I had to resort to taking measurements in SolidWorks where the segments were failing to connect and determine the relation that relates to that measurement with trigonometry. The following is an overview of the process followed. 
 
+<h5>Algorithm Derivation </h5>
+
 Unfortunately I only have one image remaining of the derivation on the whiteboard
 
 <img class="img-fluid" src="../img/motor_project/Calculations/whiteboard_coil_plotting.jpg">
 
 But the image below should give you a general idea of the work required.
-
-<h5>Algorithm Derivation </h5>
 
 <img class="img-fluid" src="../img/motor_project/Calculations/Calculations.png">
 

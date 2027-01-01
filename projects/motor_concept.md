@@ -20,11 +20,15 @@ Using a laser removes a lot of the machining challenges. The laser beam never ph
 
 <img class="img-fluid" src="../img/motor_project/laser_computer_setup.jpg">
 
+
 My first attempts at cutting the coils was successful at achieving the precision and shape required. 
+
 
 <img class="img-fluid" src="../img/motor_project/first_attempt_coil.jpg">
 
+
 However, I quickly realized that I needed to place traces between each trace to hold the shape precisely.
+
 
 <img class="img-fluid" src="../img/motor_project/laser_cut_coil.jpg">
 
