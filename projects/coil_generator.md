@@ -429,8 +429,20 @@ Sub Output_Equations()
 End Sub
 
 ```
+The following images demonstrate the power of variable pattern. By rebuilding the excel sheet based on the inputted parameters, the CAD model can be rapidly modified to match the excel data. 
 
-Traditionally designing coils is done using scripts to calculate the parameters for each spiral. These spirals are benefical in designing PCB motors due to concentrating the magnetic fields into a shape for an electric motor. However, I wanted to devise a method of calculating the parameters using Solidworks due to that being my primary CAD system.
+First the parameters are set to: 6in OD, 3in ID, 15deg half arc, and 9 turns for the coil.
 
+<img class="img-fluid" src="../img/motor_project/6inOD-3inID-9turns-15deg-coil.png">
 
-I wrote this macro to quickly design coils in Solidworks. To do this I used a feature in Solidworks called "Variable Pattern". Variable pattern allows the user to independently adjust each parameter for each subsequent pattern. Solidworks allows the user to upload an Excel file to list each parameter. Since the file
+<img class="img-fluid" src="../img/motor_project/6inOD-3inID-9turns-15deg-coil-solidworks.png">
+
+<img class="img-fluid" src="../img/motor_project/6inOD-3inID-9turns-15deg-coil-model.png">
+
+Second the parameters are set to: 6in OD, 4in ID, 22.5 half arc, and 10 turns for the coil.
+
+<img class="img-fluid" src="../img/motor_project/6inOD-4inID-10turns-22-5deg-coil.png">
+
+<img class="img-fluid" src="../img/motor_project/6inOD-4inID-10turns-22-5deg-coil-solidworks.png">
+
+<img class="img-fluid" src="../img/motor_project/6inOD-4inID-10turns-22-5deg-coil-model.png">
