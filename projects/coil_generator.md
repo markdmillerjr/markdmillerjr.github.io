@@ -21,119 +21,14 @@ In designing PCB motors, a method of drawing the coils rapidly is necessary. Whi
 
 My implementation is a little different than most methods, rather than drawing the spiral from the inside out it draws it from the outside in. This is because the user can specify the initial outer/inner diameters, the angle of the arc and the spacing and width of the spiral itself.
 
-Here is the VBA code to calculate the coil parameters for each turn of the spiral. Excel was used due to easy integration with SolidWorks. Using the varible pattern feature in SolidWorks, one can draw complex shapes from a simple starting sketch by adjusting each dimension individually.
+Developing the algorithm to draw the coil correctly was tricky. The difficulty was finding relations for each dimension in terms of the original dimensions that define the sketch. After multiple attempts, I had to resort to taking measurements in SolidWorks where the segments were failing to connect and determine the relation that relates to that measurement with trigonometry. The following is an overview of the process followed. Unfortunately I no longer have the original sketches deriving the relations, but the image below should give you a general idea of the work required.
 
 <h5>Algorithm Derivation </h5>
 
 <img class="img-fluid" src="../img/motor_project/Calculations/Calculations.png">
 
-```vba
-Sub Build_Stator()
-    Erase_Data
-    Build_Fill_Instance
-    Build_Skip_Instances
-    Build_Top_Arc_Radius
-    Build_Bottom_Arc_Radius
-    Build_Inner_Trace_Length
-    Build_Inner_Trace_Offset
-    Build_Outer_Trace_Offset
-    Build_Top_Trace_Width
-    Build_Arc_Angle
-    Build_Arc_Endpoint_Offset
-    Build_Top_Arc_Endpoint
-    Build_Inner_Trace_Width
-    Build_Outer_Trace_Width
-    Build_Bottom_Trace_Width
-    Coil_Turns
-    Output_Equations
-End Sub
-```
-```vba
-Sub Erase_Data()
+Here are snippets of the VBA code to calculate the coil parameters for each turn of the spiral. Excel was used due to easy integration with SolidWorks. Using the varible pattern feature in SolidWorks, one can draw complex shapes from a simple starting sketch by adjusting each dimension individually.
 
-    Dim Coil_Turns As Double
-    
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Rows("3:1000000").Delete
-
-End Sub
-```
-```vba
-Sub Build_Fill_Instance()
-
-    Dim Coil_Turns As Double
-    
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    For i = 0 To Coil_Turns Step 1
-        Cells(3 + i, 1) = i
-    Next
-    
-End Sub
-```
-```vba
-Sub Build_Skip_Instances()
-
-    Dim Coil_Turns As Double
-    
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    Range(Cells(3, 2), Cells(Coil_Turns + 3, 2)) = 0
-
-End Sub
-```
-```vba
-Sub Build_Top_Arc_Radius()
-    
-    Dim top_arc_radius As Double
-    Dim trace_width As Double
-    Dim trace_offset As Double
-    Dim Coil_Turns As Double
-    Dim selection1 As Range
-    Dim selection2 As Range
-    
-    top_arc_radius = Worksheets("Reference Data").Range("B6")
-    trace_width = Worksheets("Reference Data").Range("J6")
-    trace_offset = Worksheets("Reference Data").Range("J9")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range("C3") = top_arc_radius
-    Range("C4") = top_arc_radius - trace_width - trace_offset
-    
-    Set selection1 = Range("C3:C4")
-    Set selection2 = Range(Cells(3, 3), Cells(3 + Coil_Turns, 3))
-
-    If Coil_Turns > 1 Then
-        selection1.AutoFill Destination:=selection2
-    End If
-End Sub
-```
-```vba
-Sub Build_Bottom_Arc_Radius()
-
-    Dim bottom_arc_radius As Double
-    Dim trace_width As Double
-    Dim trace_offset As Double
-    Dim Coil_Turns As Double
-    Dim selection1 As Range
-    Dim selection2 As Range
-    
-    bottom_arc_radius = Worksheets("Reference Data").Range("B9")
-    trace_width = Worksheets("Reference Data").Range("J6")
-    trace_offset = Worksheets("Reference Data").Range("J9")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range("D3") = bottom_arc_radius
-    Range("D4") = bottom_arc_radius + trace_width + trace_offset
-    
-    Set selection1 = Range("D3:D4")
-    Set selection2 = Range(Cells(3, 4), Cells(3 + Coil_Turns, 4))
-    
-    If Coil_Turns > 1 Then
-        selection1.AutoFill Destination:=selection2
-    End If
-End Sub
-```
 ```vba
 Sub Build_Inner_Trace_Length()
 
@@ -195,60 +90,6 @@ Sub Build_Inner_Trace_Length()
 End Sub
 ```
 ```vba
-Sub Build_Inner_Trace_Offset()
-
-    Dim inner_trace_offset As Double
-    Dim trace_width As Double
-    Dim trace_offset As Double
-    Dim Coil_Turns As Double
-    Dim selection1 As Range
-    Dim selection2 As Range
-
-    trace_width = Worksheets("Reference Data").Range("J6")
-    trace_offset = Worksheets("Reference Data").Range("J9")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-
-    inner_trace_offset = trace_width + trace_offset
-
-    Range("F3") = inner_trace_offset
-    Range("F4") = inner_trace_offset + trace_width + trace_offset
-
-    Set selection1 = Range("F3:F4")
-    Set selection2 = Range(Cells(3, 6), Cells(3 + Coil_Turns, 6))
-
-    If Coil_Turns > 1 Then
-        selection1.AutoFill Destination:=selection2
-    End If
-End Sub
-```
-```vba
-Sub Build_Outer_Trace_Offset()
-
-    Dim outer_trace_offset As Double
-    Dim trace_width As Double
-    Dim trace_offset As Double
-    Dim Coil_Turns As Double
-    Dim selection1 As Range
-    Dim selection2 As Range
-    
-    trace_width = Worksheets("Reference Data").Range("J6")
-    trace_offset = Worksheets("Reference Data").Range("J9")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    outer_trace_offset = trace_width + trace_offset
-    
-    Range("G3") = outer_trace_offset
-    Range("G4") = outer_trace_offset + trace_width + trace_offset
-    
-    Set selection1 = Range("G3:G4")
-    Set selection2 = Range(Cells(3, 7), Cells(3 + Coil_Turns, 7))
-    
-    If Coil_Turns > 1 Then
-        selection1.AutoFill Destination:=selection2
-    End If
-End Sub
-```
-```vba
 Sub Build_Arc_Endpoint_Offset()
 
     Dim arc_endpoint_offset As Double
@@ -284,20 +125,6 @@ Sub Build_Arc_Endpoint_Offset()
 End Sub
 ```
 ```vba
-Sub Build_Arc_Angle()
-
-    Dim arc_angle As Double
-    Dim Coil_Turns As Double
-    
-    arc_angle = Worksheets("Reference Data").Range("F6")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 9), Cells(Coil_Turns + 3, 9)) = arc_angle
-    Range(Cells(3, 10), Cells(Coil_Turns + 3, 10)) = arc_angle
-
-End Sub
-```
-```vba
 Sub Build_Top_Arc_Endpoint()
 
     Dim arc_endpoint_offset As Double
@@ -320,66 +147,6 @@ Sub Build_Top_Arc_Endpoint()
 
     Next
     
-End Sub
-```
-```vba
-Sub Build_Inner_Trace_Width()
-
-    Dim inner_trace_width As Double
-    Dim Coil_Turns As Double
-    
-    inner_trace_width = Worksheets("Reference Data").Range("J6")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 12), Cells(Coil_Turns + 3, 12)) = inner_trace_width
-
-End Sub
-```
-```vba
-Sub Build_Outer_Trace_Width()
-
-    Dim outer_trace_width As Double
-    Dim Coil_Turns As Double
-    
-    outer_trace_width = Worksheets("Reference Data").Range("J6")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 13), Cells(Coil_Turns + 3, 13)) = outer_trace_width
-
-End Sub
-```
-```vba
-Sub Build_Bottom_Trace_Width()
-
-    Dim bottom_trace_width As Double
-    Dim Coil_Turns As Double
-    
-    bottom_trace_width = Worksheets("Reference Data").Range("J6")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 14), Cells(Coil_Turns + 3, 14)) = bottom_trace_width
-
-End Sub
-```
-```vba
-Sub Build_Top_Trace_Width()
-
-    Dim trace_width As Double
-    Dim Coil_Turns As Double
-    
-    top_trace_width = Worksheets("Reference Data").Range("J6")
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 15), Cells(Coil_Turns + 3, 15)) = top_trace_width
-
-End Sub
-```
-```vba
-Sub Coil_Turns()
-    Dim Coil_Turns As Double
-    Coil_Turns = Worksheets("Reference Data").Range("F9")
-    
-    Range(Cells(3, 16), Cells(Coil_Turns + 3, 16)) = Coil_Turns
 End Sub
 ```
 ```vba

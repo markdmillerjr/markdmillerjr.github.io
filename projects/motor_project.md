@@ -2,7 +2,7 @@
 layout: project
 type: project
 image: img/uav_project/Combined Aircraft-Undocked Iso.png
-title: "UAV Project"
+title: "Motor Project"
 date: 2023-present
 published: True
 labels:
@@ -12,13 +12,20 @@ labels:
 summary: "Building a PCB motor without a PCB "
 ---
 
-<img class="img-fluid" src="../img/uav_project/Combined Aircraft-Undocked Iso.png">
+<img class="img-fluid" src="../img/motor_project/exploded-motor.png">
 
 <h3>Project Overview</h3>
 
 Around the time I began to work on the secondary or "Reserve" aircraft for the UAV project, I began to realize that due to the complexity of the concept to fully optimize the design and ensure the greatest chance of success incorporating custom motors designed specifically for the project was necessary. After a quick search I realized that a fully custom motor is prohibitively expensive with very long lead times (2-3 months min). 
 
+After getting discourged and considering giving up on the custom motor idea, I discovered Carl Bugeja's PCB motor videos. If you haven't seen them, I highly recommend giving them a look. They're honestly the inspiration behind this whole endeavour. I learned so much and was inspired to design and build my own. 
 <a href="https://www.youtube.com/watch?v=_-YDuCqEwuw">PCB Motors</a>
+
+Unfortunately as impressive as a PCB motor is it has a few inherent limitations. Somewhat ironically those limitations are due to using a PCB board. 
+
+  Layer count cost doesn't scale linearly,  
+
+<img class="img-fluid" src="../img/motor_project/pcb-layer-count-cost.png">
 
 The UAV project is a concept whereas the endurance of the UAV is extended by docking with a quadcopter in mid-air and swapping out its depleted batteries for fresh ones. The project covers a range of disciplines including <i>aircraft design</i>, <i>mechanical design</i>, <i>electrical design</i>, <i>PCB design</i>, <i>electronics integration</i>, <i>autonomous control</i>, <i>stereo camera vision</i>, and <i>machine learning</i>. 
 
