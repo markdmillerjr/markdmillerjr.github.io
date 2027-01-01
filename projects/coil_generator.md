@@ -25,7 +25,7 @@ Here is the VBA code to calculate the coil parameters for each turn of the spira
 
 <h5>Algorithm Derivation </h5>
 
-<img class="img-fluid" src="../img/motor_project/Calculations/Calculations - page 5.png">
+<img class="img-fluid" src="../img/motor_project/Calculations/Calculations.png">
 
 ```vba
 Sub Build_Stator()
