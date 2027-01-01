@@ -13,7 +13,7 @@ labels:
 summary: "An Excel macro to automatically generate a coil from a set of inputs."
 ---
 
-<img class="img-fluid" src="../img/motor-project/stator-design-data.png">
+<img class="img-fluid" src="../img/motor_project/stator-design-data.png">
 
 <h3>Project Overview</h3>
 
@@ -42,7 +42,8 @@ Sub Build_Stator()
     Coil_Turns
     Output_Equations
 End Sub
-
+```
+```vba
 Sub Erase_Data()
 
     Dim Coil_Turns As Double
@@ -52,7 +53,8 @@ Sub Erase_Data()
     Rows("3:1000000").Delete
 
 End Sub
-
+```
+```vba
 Sub Build_Fill_Instance()
 
     Dim Coil_Turns As Double
@@ -64,7 +66,8 @@ Sub Build_Fill_Instance()
     Next
     
 End Sub
-
+```
+```vba
 Sub Build_Skip_Instances()
 
     Dim Coil_Turns As Double
@@ -73,7 +76,8 @@ Sub Build_Skip_Instances()
     Range(Cells(3, 2), Cells(Coil_Turns + 3, 2)) = 0
 
 End Sub
-
+```
+```vba
 Sub Build_Top_Arc_Radius()
     
     Dim top_arc_radius As Double
@@ -98,7 +102,8 @@ Sub Build_Top_Arc_Radius()
         selection1.AutoFill Destination:=selection2
     End If
 End Sub
-
+```
+```vba
 Sub Build_Bottom_Arc_Radius()
 
     Dim bottom_arc_radius As Double
@@ -123,7 +128,8 @@ Sub Build_Bottom_Arc_Radius()
         selection1.AutoFill Destination:=selection2
     End If
 End Sub
-
+```
+```vba
 Sub Build_Inner_Trace_Length()
 
     Dim inner_trace_length As Double
@@ -182,7 +188,8 @@ Sub Build_Inner_Trace_Length()
     Next
     
 End Sub
-
+```
+```vba
 Sub Build_Inner_Trace_Offset()
 
     Dim inner_trace_offset As Double
@@ -208,7 +215,8 @@ Sub Build_Inner_Trace_Offset()
         selection1.AutoFill Destination:=selection2
     End If
 End Sub
-
+```
+```vba
 Sub Build_Outer_Trace_Offset()
 
     Dim outer_trace_offset As Double
@@ -234,7 +242,8 @@ Sub Build_Outer_Trace_Offset()
         selection1.AutoFill Destination:=selection2
     End If
 End Sub
-
+```
+```vba
 Sub Build_Arc_Endpoint_Offset()
 
     Dim arc_endpoint_offset As Double
@@ -268,7 +277,8 @@ Sub Build_Arc_Endpoint_Offset()
     Cells(3, 8) = 0
 
 End Sub
-
+```
+```vba
 Sub Build_Arc_Angle()
 
     Dim arc_angle As Double
@@ -281,7 +291,8 @@ Sub Build_Arc_Angle()
     Range(Cells(3, 10), Cells(Coil_Turns + 3, 10)) = arc_angle
 
 End Sub
-
+```
+```vba
 Sub Build_Top_Arc_Endpoint()
 
     Dim arc_endpoint_offset As Double
@@ -305,7 +316,8 @@ Sub Build_Top_Arc_Endpoint()
     Next
     
 End Sub
-
+```
+```vba
 Sub Build_Inner_Trace_Width()
 
     Dim inner_trace_width As Double
@@ -317,7 +329,8 @@ Sub Build_Inner_Trace_Width()
     Range(Cells(3, 12), Cells(Coil_Turns + 3, 12)) = inner_trace_width
 
 End Sub
-
+```
+```vba
 Sub Build_Outer_Trace_Width()
 
     Dim outer_trace_width As Double
@@ -329,7 +342,8 @@ Sub Build_Outer_Trace_Width()
     Range(Cells(3, 13), Cells(Coil_Turns + 3, 13)) = outer_trace_width
 
 End Sub
-
+```
+```vba
 Sub Build_Bottom_Trace_Width()
 
     Dim bottom_trace_width As Double
@@ -341,7 +355,8 @@ Sub Build_Bottom_Trace_Width()
     Range(Cells(3, 14), Cells(Coil_Turns + 3, 14)) = bottom_trace_width
 
 End Sub
-
+```
+```vba
 Sub Build_Top_Trace_Width()
 
     Dim trace_width As Double
@@ -353,14 +368,16 @@ Sub Build_Top_Trace_Width()
     Range(Cells(3, 15), Cells(Coil_Turns + 3, 15)) = top_trace_width
 
 End Sub
-
+```
+```vba
 Sub Coil_Turns()
     Dim Coil_Turns As Double
     Coil_Turns = Worksheets("Reference Data").Range("F9")
     
     Range(Cells(3, 16), Cells(Coil_Turns + 3, 16)) = Coil_Turns
 End Sub
-
+```
+```vba
 Sub Output_Equations()
     
     Dim Variable1 As String
@@ -412,11 +429,6 @@ Sub Output_Equations()
 End Sub
 
 ```
-
-
-
-
-
 
 Traditionally designing coils is done using scripts to calculate the parameters for each spiral. These spirals are benefical in designing PCB motors due to concentrating the magnetic fields into a shape for an electric motor. However, I wanted to devise a method of calculating the parameters using Solidworks due to that being my primary CAD system.
 
