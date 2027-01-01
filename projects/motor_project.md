@@ -46,6 +46,6 @@ The motor project attempts to develop a novel manufacturing method to axial-flux
 
 <a href="uav_concepts.html">Concept</a>
 
-<a href="uav_sensor_test.html">Sensor Test</a>
+<a href="coil_generator.html">Coil Plotting</a>
 
 <!-- <a href="magnets.html">Attachment Concepts</a> -->

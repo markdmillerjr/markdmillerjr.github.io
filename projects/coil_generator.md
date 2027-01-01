@@ -1,6 +1,6 @@
 ---
-layout: project
-type: project
+layout: sub_project
+type: sub_project
 image: img/motor_project/coil-geometry.png
 title: "Coil Generator Macro"
 date: 2024-2025
