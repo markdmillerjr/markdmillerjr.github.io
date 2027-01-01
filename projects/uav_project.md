@@ -3,17 +3,13 @@ layout: project
 type: project
 image: img/uav_project/Combined Aircraft-Undocked Iso.png
 title: "UAV Project"
-date: 2019-present
+date: 2019-2022
 published: True
 labels:
   - 3D Modeling
   - 3D Printing
-  - Composite Construction
   - Aircraft Design
-  - PCB Design
   - Python
-  - Machine Learning
-  - Control System Design
   - Electric Motor Design
   - Data Acquisition and Analysis
 summary: "A autonomous UAV capable of flying 24/7 by performing an in-flight battery swap with a quadcopter. "

@@ -16,10 +16,9 @@
     { "name": "Aircraft Design" },
     { "name": "3D Modeling" },
     { "name": "Electric Motor Design" },
-    { "name": "PCB Design" },
     { "name": "Python"},
     { "name": "MATLAB"},
-    { "name": "3D Printing"},
+    { "name": "Additive Manufacturing"},
     { "name": "Carpentry"}
   ],
   "skills": [
@@ -29,7 +28,7 @@
     },
     {
       "name": "Technical",
-      "keywords": [ "SolidWorks", "Altium Designer", "Microsoft Office", "3D Printing", "Miniature Machining(Mill/Lathe)", "Carpentry"]
+      "keywords": [ "SolidWorks", "KiCad", "Microsoft Office", "3D Printing", "Miniature Machining(Mill/Lathe)", "Carpentry", "Laser Cutting", "Waterjet Cutting"]
     }
   ],
   "education": [
@@ -49,12 +48,13 @@
       "position": "Data Analyst L3",
       "startDate": "2025-06-01",
       "endDate": "Present",
-      "summary": "Data Analyst bridging site defects and deep diving problems",
+      "summary": "Data Analyst bridging site defects, deep diving problems, developing solutions to support operations",
       "highlights": [
         "Perform root cause analysis on package defects",
         "Wrote a macro to determine highest performing lane",
-        "Wrote a macro to easily identify changes made to warehouse setup",
-        "Developed improvements to warehouse setup to improve employee operation"
+        "Wrote a macro to automatically input raw spreadsheets, add helper formulas, input pivot tables to filter the data and compile the results into a daily email. Further developed an app that fully automates the process",
+        "Developed an app that streamlines the operations sort lane setup by automatically pulling projected volume, analyzing it, and programmically driving a separate site to quickly implement the optimal setup for the shift",
+        "Developed an app that fully automates the daily collection and reporting of flow segments tracked in 15min intervals. Includes a screen watching feature that watches an external app which displays the realtime status of the sort lanes and automatically posts slack messages for any alarms flagged"
       ]
     },
     {
@@ -122,11 +122,10 @@
       "website": "",
       "position": "Individual Project",
       "startDate": "2019-08",
-      "endDate": "Present",
+      "endDate": "2023",
       "summary": "",
       "highlights": [
-        "Designing a dual aircraft UAS system capable of performing an autonomous in-flight battery transfer.",
-        "The design is utilizing custom motors, off-the-self sensors, 3D printed components, electropermanent magnets, a carbon-fibre chassis, and an onboard computer running a ML algorithm to control the aircraft."
+        "Worked on an initial concept for a dual aircraft UAS system capable of performing an autonomous in-flight battery transfer."
       ]
     },
     {
@@ -134,18 +133,18 @@
       "website": "https://github.com/markdmillerjr/PAC-Project",
       "position": "Individual Project",
       "startDate": "2017-08",
-      "endDate": "Present",
+      "endDate": "2022",
       "summary": "",
       "highlights": [
-        "Designing a MATLAB program to perform preliminary calculations for conceptual designs.",
+        "Designed a MATLAB program to perform preliminary calculations for conceptual designs.",
         "Utilizes a GUI to rapidly visualize changes as they happen."
       ]
-    },
+    }
   ],
   "awards": [
     {
       "title": "Eagle Scout",
-      "date": "2013-Present",
+      "date": "2013-2018",
       "awarder": "Boy Scouts of America",
       "summary": "Achieved highest rank in scouting after completing a community service project consisting of constructing a new sign for a community park"
     },
