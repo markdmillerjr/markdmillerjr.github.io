@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title" content=" | Mark Miller Jr. | Professional Portfolio">
+    <meta name="description" content="">
+    <meta name="image" content="https://github.com/markdmillerjr.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mark Miller Jr. | Professional Portfolio">
+    <meta property="og:url" content="https://markdmillerjr.github.io/projects/motor_background.html">
+    <meta property="og:title" content=" | Mark Miller Jr. | Professional Portfolio">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://github.com/markdmillerjr.png">
+    <link rel="shortcut icon" href="/shockwave.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/techfolio-theme/rubik.css">
+    <link rel="stylesheet" type="text/css" href="/css/rouge/github.css">
+    <!-- Load MathJax if 'mathjax: true' is found in your _config.yml. -->
+    
+    <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-MML-AM_CHTML">
+    </script>
+    
+
+    <title> | Mark Miller Jr. | Professional Portfolio</title>
+  </head>
+  <body>
+  <header class="navbar navbar-expand navbar-light bg-light bg-gradient border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Mark Miller</a>
+    <div class="ms-auto">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/resume.html">Resume</a>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="container py-4">
+  <h1 class="display-4"></h1>
+ <h3>Background and Motivation</h3>
+
+<p>Around the time I began to work on the secondary or “Reserve” aircraft for the UAV project, I began to realize that due to the complexity of the concept to fully optimize the design and ensure the greatest chance of success incorporating custom motors designed specifically for the project was necessary. After a quick search I realized that a fully custom motor is prohibitively expensive with very long lead times (2-3 months min).</p>
+
+<p>After getting discourged and considering giving up on the custom motor idea, I discovered Carl Bugeja’s PCB motor videos. If you haven’t seen them, I highly recommend giving them a look. They’re honestly the inspiration behind this whole endeavour. I learned so much and was inspired to design and build my own.</p>
+
+<p><a href="https://www.youtube.com/watch?v=_-YDuCqEwuw">PCB Motors</a></p>
+
+<p>Unfortunately as impressive as a PCB motor is it has a few inherent limitations. Somewhat ironically those limitations are due to using a PCB board.</p>
+
+<p><img class="img-fluid" src="../img/motor_project/pcb-layer-count-cost.png" /></p>
+
+<ul>
+  <li>Layer count cost doesn’t scale linearly, which results in prohibitively expensive designs to compete with existing off the self designs</li>
+  <li>Connecting those layers with microvias to offer the most flexiblity with winding designs also adds to the cost. Using through-hole vias reduces the cost, but also reduces the flexibility in optimizing the design</li>
+  <li>Standard FR-4 insulating layers aren’t inherently thermally conductive which further reduces the machines performance</li>
+  <li>High copper weight layers are necessary to increase performance, but also further increases the cost</li>
+</ul>
+
+<p>Therefore, the designer is left in a difficult position, either attempt to extract as much performance out of the PCB architecture as possible, without regards to cost, or compromise the performance with being conscious to the cost involved.</p>
+
+<p>At this point, we need to take a step back and consider, “what is a PCB motor anyway?” In other words, how is the design different than a regular off the self motor? Well, PCB motors fall under the class of axial-flux motors. Broadly there are two main motor architectures, radial-flux and axial-flux. Radial-flux motors are by far the most common, and are the typical type of motor encountered. The reason is primarily driven by ease of manufacturing which reduces the cost. Also the low inertia of the rotor aids in rapidly changing directions and achieving high speeds.</p>
+
+<p>The images below shows the differences in radial and axial-flux machines.</p>
+
+<p><img class="img-fluid" src="../img/motor_project/radial_vs_axial_cross_section.png" /></p>
+
+<p><img class="img-fluid" src="../img/motor_project/radial_vs_axial_isometric_size_fixed.png" /></p>
+
+<p>Axial-flux motors were developed around the same time and at first glance seem to offer multiple advantages: shorter axial length to fit in compact spaces, lower weight due to a smaller form facter, higher power to weight ratio, and large flexibility in possible configurations including completely removing the stator core, axial flux motors are still seen as relatively niche. The primarily issue is manufacturing as illustrated in the image below.</p>
+
+<p><img class="img-fluid" src="../img/motor_project/radial_vs_axial_manufacturing.jpg" /></p>
+
+<p>With a radial configuration it’s very simple to build the stator core by stamping the pattern in thin sheets of steel and then stacking these sheets together for the required axial length. Assembling the stator core in this manner allows for easily placing and housing the windings.
+With a axial configuration the stator core is much tricker due to not being able to simply stack the sheets together. However, challenges with the stator core aren’t the primary factor behind the manufacturing difficulties of axial-flux machines. It’s the windings. The challenge is how to precisely place the windings in a housing that has a large open space? Traditionally, the solution was to wind the wire around a mold and then place into the slots. This requires filling the slots with epoxy to prevent them from moving around.</p>
+
+<p>This process referred to as wire winding, is much more complex than the radial-flux proces of simply winding the wires into the slots of the stator core. A solution to this challenge was to fabricate the coils onto a PCB. Using a PCB has multiple advantages over wire winding, namely complete control of the placement and precision of each trace. Eliminating the requirement of filling with epoxy, and being able to be precisely repeatable. However, as described above the performance obtainable from using a PCB is inherently limited due to the nonlinear increase in costs as the boards become more complex.</p>
+
+<p>Frankly, what is required is a method of manufacturing the coils with the precision and repeatability of a PCB, without being bound to the PCB manufacturing constraints. This is the goal of this project, to develop a manufacturing methodology to ease the fabrication of axial-flux motors.</p>
+
+<p>One final note, you might be wondering why not just create a custom radial-flux motor, why care about axial-flux at all? Well, while radial-flux motors are relatively simple to manufacture in a industrial setting, building one that achieves similar performance as a DIY project is much more difficult. Trying to order a custom arc shaped magnet in 24hrs, is fanciful. However, because an axial-flux motor uses flat shaped magnets, changing the radius of the motor to fit the projects requirements is much more feasible. Also, while requiring specialized machines, cutting the magnets to fit the required radius is also possible. Finally, the cost of a standard flat shaped magnet compared to a arc shaped one is an order of magnitude different.</p>
+
+</div>
+
+<footer class="navbar navbar-expand navbar-light bg-light bg-gradient border-top">
+  <div class="container-fluid">
+    <div class="ms-auto">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <small><a class="nav-link" href="https://www.youtube.com/watch?v=mfQjG4t4M08">Engineering is awesome!</a></small>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+  </body>
+</html>
