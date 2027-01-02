@@ -18,7 +18,7 @@
     { "name": "Electric Motor Design" },
     { "name": "Python"},
     { "name": "MATLAB"},
-    { "name": "Additive Manufacturing"},
+    { "name": "Additive/Subtractive Manufacturing"},
     { "name": "Carpentry"}
   ],
   "skills": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "Technical",
-      "keywords": [ "SolidWorks", "KiCad", "Microsoft Office", "3D Printing", "Miniature Machining(Mill/Lathe)", "Carpentry", "Laser Cutting", "Waterjet Cutting"]
+      "keywords": [ "SolidWorks", "KiCad", "Microsoft Office", "3D Printing", "Miniature Machining(Mill/Lathe)", "Carpentry", "Laser/Waterjet Cutting"]
     }
   ],
   "education": [
@@ -106,27 +106,16 @@
     }
   ],
   "volunteer": [
+
     {
-      "organization": "Senior Capstone Design Project - Supersonic Business Jet",
+      "organization": "Motor Project",
       "website": "",
-      "position": "Aerodynamics Lead",
-      "startDate": "2017-08",
-      "endDate": "2018-05",
-      "summary": "Aerodynamics lead of a 11-person team",
-      "highlights": [
-        "Performed both subsonic and supersonic aerodynamic calculations for the wing, empennage, and fuselage, performed performance calculations to ensure adherence to the RFP, CFR, and ICAO requirements"
-      ]
-    },
-    {
-      "organization": "Tandem Wing Segment Wind Tunnel Model",
-      "website": "",
-      "position": "Individual Project with mentor",
-      "startDate": "2016-04",
-      "endDate": "2016-06",
+      "position": "Individual Project",
+      "startDate": "2023-08",
+      "endDate": "",
       "summary": "",
       "highlights": [
-        "Designed, built, tested, and presented a wind tunnel model analyzing the feasibility of two wing segments in tandem.",
-        "The results were presented at the annual AAAS scientific conference."
+        "Developing a manufacturing methodology to rapidly build an axial-flux motor."
       ]
     },
     {
@@ -141,6 +130,17 @@
       ]
     },
     {
+      "organization": "Senior Capstone Design Project - Supersonic Business Jet",
+      "website": "",
+      "position": "Aerodynamics Lead",
+      "startDate": "2017-08",
+      "endDate": "2018-05",
+      "summary": "Aerodynamics lead of a 11-person team",
+      "highlights": [
+        "Performed both subsonic and supersonic aerodynamic calculations for the wing, empennage, and fuselage, performed performance calculations to ensure adherence to the RFP, CFR, and ICAO requirements"
+      ]
+    },
+    {
       "organization": "MATLAB Project",
       "website": "https://github.com/markdmillerjr/PAC-Project",
       "position": "Individual Project",
@@ -151,7 +151,20 @@
         "Designed a MATLAB program to perform preliminary calculations for conceptual designs.",
         "Utilizes a GUI to rapidly visualize changes as they happen."
       ]
+    },
+    {
+      "organization": "Tandem Wing Segment Wind Tunnel Model",
+      "website": "",
+      "position": "Individual Project with mentor",
+      "startDate": "2016-04",
+      "endDate": "2016-06",
+      "summary": "",
+      "highlights": [
+        "Designed, built, tested, and presented a wind tunnel model analyzing the feasibility of two wing segments in tandem.",
+        "The results were presented at the annual AAAS scientific conference."
+      ]
     }
+
   ],
   "awards": [
     {
